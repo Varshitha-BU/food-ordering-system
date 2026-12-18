@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Menu — Royal Feast Indian Fine Dining</title>
+    <meta
+      name="description"
+      content="Browse the Royal Feast menu with vegetarian and non-vegetarian filters, prices in Indian rupees, categories from starters to desserts, and demo cart ordering."
+    />
+    <meta property="og:title" content="Menu — Royal Feast Indian Fine Dining" />
+    <meta property="og:type" content="website" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="index.html" class="brand-mark">Royal Feast</a>
+
+        <nav class="site-nav" aria-label="Primary navigation">
+          <a href="index.html" class="nav-link">Home</a>
+          <a href="menu.html" class="nav-link" aria-current="page">Menu</a>
+          <a href="about.html" class="nav-link">About</a>
+          <a href="contact.html" class="nav-link">Contact</a>
+        </nav>
+
+        <div class="header-actions">
+          <button type="button" class="cart-trigger" data-open-cart aria-label="Open order bag">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" />
+              <line x1="3" y1="6" x2="21" y2="6" />
+              <path d="M16 10a4 4 0 0 1-8 0" />
+            </svg>
+            <span class="cart-label-text">Order Bag</span>
+            <span class="cart-count tabular" data-cart-count>0</span>
+          </button>
+
+          <button
+            type="button"
+            class="mobile-menu-btn"
+            data-open-mobile-nav
+            aria-label="Open navigation menu"
+            aria-expanded="false"
+            aria-controls="mobile-nav-panel"
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+              <line x1="3" y1="6" x2="21" y2="6" />
+              <line x1="3" y1="12" x2="21" y2="12" />
+              <line x1="3" y1="18" x2="21" y2="18" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <div id="mobile-nav-backdrop" class="mobile-nav-backdrop"></div>
+    <nav id="mobile-nav-panel" class="mobile-nav-panel" aria-label="Mobile navigation">
+      <div class="mobile-nav-header">
+        <span class="brand-mark" style="font-size:1.45rem;">Royal Feast</span>
+        <button type="button" class="icon-close" data-close-mobile-nav aria-label="Close navigation menu">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+            <path d="M18 6L6 18M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <div class="mobile-nav-links">
+        <a href="index.html">Home</a>
+        <a href="menu.html" aria-current="page">Menu</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+      </div>
+      <button type="button" class="btn btn-primary btn-full" data-open-cart>
+        View Order Bag (<span class="tabular" data-cart-count>0</span>)
+      </button>
+    </nav>
+
+    <main id="main-content">
+      <section class="page-banner">
+        <div class="container page-banner-inner">
+          <div class="eyebrow">Seasonal Kitchen Menu</div>
+          <h1>Crafted Over Fire &amp; Brass</h1>
+          <p>
+            Every dish is priced in Indian Rupees (₹) and marked clearly for vegetarian and non-vegetarian guests.
+            Add selections to your bag to test our simulated demo ordering flow.
+          </p>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container">
+          <div class="demo-note">
+            <span><strong>Demo Food Ordering:</strong> Cart additions, GST totals, and checkout confirmations run locally in your browser. No real payments are collected.</span>
+          </div>
+
+          <!-- Category Tabs -->
+          <div class="category-tabs" role="tablist" aria-label="Menu categories">
+            <button type="button" class="cat-tab is-active" data-menu-cat="All" aria-pressed="true">All Categories</button>
+            <button type="button" class="cat-tab" data-menu-cat="Starters" aria-pressed="false">Starters</button>
+            <button type="button" class="cat-tab" data-menu-cat="Mains" aria-pressed="false">Mains</button>
+            <button type="button" class="cat-tab" data-menu-cat="Breads & Rice" aria-pressed="false">Breads &amp; Rice</button>
+            <button type="button" class="cat-tab" data-menu-cat="Desserts & Drinks" aria-pressed="false">Desserts &amp; Drinks</button>
+          </div>
+
+          <!-- Dietary Filter & Search Toolbar -->
+          <div class="filter-toolbar">
+            <div style="display:flex;align-items:center;gap:1.25rem;flex-wrap:wrap;">
+              <div class="segmented-control" role="group" aria-label="Filter by dietary preference">
+                <button type="button" class="filter-btn is-active" data-menu-diet="all" aria-pressed="true">All</button>
+                <button type="button" class="filter-btn" data-menu-diet="veg" aria-pressed="false">Vegetarian</button>
+                <button type="button" class="filter-btn" data-menu-diet="non-veg" aria-pressed="false">Non-Vegetarian</button>
+              </div>
+              <span id="menu-count-label" class="tabular" style="font-size:0.86rem;color:var(--text-muted);">18 dishes shown</span>
+            </div>
+
+            <div class="search-box">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="8" />
+                <line x1="21" y1="21" x2="16.65" y2="16.65" />
+              </svg>
+              <label for="menu-search" class="sr-only">Search menu dishes</label>
+              <input type="search" id="menu-search" class="search-input" placeholder="Search dishes, ingredients..." autocomplete="off" />
+            </div>
+          </div>
+
+          <!-- Dynamic Menu Container Rendered by script.js -->
+          <div id="menu-results" aria-live="polite"></div>
+
+          <div style="margin-top: 4rem; padding-top: 2rem; border-top: 1px solid var(--border-dark); display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:1rem;">
+            <p style="font-size:0.9rem;color:var(--text-muted);">
+              All prices are listed in Indian Rupees (₹). A 5% GST estimate is displayed inside the demo order bag.
+            </p>
+            <button type="button" class="btn btn-primary" data-open-cart>
+              Open Order Bag (<span class="tabular" data-cart-count>0</span>)
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-col">
+            <a href="index.html" class="footer-brand">Royal Feast</a>
+            <p>
+              Contemporary Indian fine dining celebrating slow-cooked heritage recipes, live charcoal grilling, and warm hospitality since 1998.
+            </p>
+          </div>
+          <div class="footer-col">
+            <h3>Navigation</h3>
+            <ul class="footer-links">
+              <li><a href="index.html">Home</a></li>
+              <li><a href="menu.html">Full Menu</a></li>
+              <li><a href="about.html">About Us</a></li>
+              <li><a href="contact.html">Contact &amp; Reservations</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h3>Hours</h3>
+            <ul class="footer-links">
+              <li>Mon – Sun (All Days)</li>
+              <li>Lunch: 12:30 PM – 3:30 PM</li>
+              <li>Dinner: 6:30 PM – 11:00 PM</li>
+              <li>Valet Parking Included</li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h3>Visit Us</h3>
+            <ul class="footer-links">
+              <li>742, 100 Feet Road, Indiranagar</li>
+              <li>Bengaluru, Karnataka 560038</li>
+              <li><a href="tel:+918041239870">+91 80 4123 9870</a></li>
+              <li><a href="mailto:reservations@royalfeast.example">reservations@royalfeast.example</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <span>&copy; <span data-current-year>2026</span> Royal Feast. All rights reserved.</span>
+          <span>Demonstration website — online orders and table reservations are simulated locally.</span>
+        </div>
+      </div>
+    </footer>
+
+    <script src="./script.js" defer></script>
+  </body>
+</html>

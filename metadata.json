@@ -1,0 +1,6 @@
+{
+  "name": "Royal Feast",
+  "description": "A luxury Indian fine dining restaurant website built with pure HTML, CSS, and vanilla JavaScript featuring menus, dietary filters, demo cart ordering, and table reservations.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
