@@ -33,6 +33,10 @@
         </nav>
 
         <div class="header-actions">
+          <div class="nav-auth" data-auth-slot>
+            <a href="login.html" class="nav-login-btn">Login</a>
+          </div>
+
           <button type="button" class="cart-trigger" data-open-cart aria-label="Open order bag">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" />
@@ -76,6 +80,9 @@
         <a href="menu.html">Menu</a>
         <a href="about.html">About</a>
         <a href="contact.html" aria-current="page">Contact</a>
+      </div>
+      <div class="mobile-auth-slot" data-mobile-auth-slot>
+        <a href="login.html" class="btn btn-secondary btn-full">Demo Login</a>
       </div>
       <button type="button" class="btn btn-primary btn-full" data-open-cart>
         View Order Bag (<span class="tabular" data-cart-count>0</span>)

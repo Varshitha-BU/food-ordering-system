@@ -14,6 +14,7 @@ export default defineConfig(() => {
           menu: path.resolve(__dirname, 'menu.html'),
           about: path.resolve(__dirname, 'about.html'),
           contact: path.resolve(__dirname, 'contact.html'),
+          login: path.resolve(__dirname, 'login.html'),
         },
       },
     },

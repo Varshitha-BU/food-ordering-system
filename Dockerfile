@@ -5,7 +5,7 @@ FROM nginx:1.27-alpine
 RUN rm -rf /usr/share/nginx/html/*
 
 # Copy static HTML, CSS, JavaScript, and local image assets
-COPY index.html menu.html about.html contact.html style.css script.js /usr/share/nginx/html/
+COPY index.html menu.html about.html contact.html login.html style.css script.js /usr/share/nginx/html/
 COPY src/assets/images /usr/share/nginx/html/src/assets/images
 
 # Add lightweight Nginx config with sensible caching and security headers

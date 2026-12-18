@@ -213,9 +213,11 @@
   ];
 
   const CATEGORY_ORDER = ['Starters', 'Mains', 'Breads & Rice', 'Desserts & Drinks'];
+  const AUTH_STORAGE_KEY = 'royal_feast_demo_session_v1';
 
   /* State */
   let cart = loadCart();
+  let session = loadSession();
   let cartViewMode = 'cart'; // 'cart' | 'checkout' | 'confirmed'
   let lastOrderReceipt = null;
   let toastTimer = null;
@@ -246,6 +248,124 @@
       .replace(/>/g, '&gt;')
       .replace(/"/g, '&quot;')
       .replace(/'/g, '&#39;');
+  }
+
+  /* ------------------------------------------------------------------------
+     Demo Login Session Helpers (Never stores passwords)
+     ------------------------------------------------------------------------ */
+  function deriveUsernameFromEmail(email) {
+    const localPart = String(email || '').split('@')[0] || 'Guest';
+    const cleaned = localPart
+      .replace(/[._+-]+/g, ' ')
+      .replace(/\s+/g, ' ')
+      .trim();
+    if (!cleaned) return 'Guest';
+    return cleaned
+      .split(' ')
+      .map((word) => word.charAt(0).toUpperCase() + word.slice(1).toLowerCase())
+      .join(' ');
+  }
+
+  function loadSession() {
+    try {
+      const raw = localStorage.getItem(AUTH_STORAGE_KEY);
+      if (!raw) return null;
+      const parsed = JSON.parse(raw);
+      if (!parsed || typeof parsed.email !== 'string' || !isValidEmail(parsed.email)) {
+        return null;
+      }
+      return {
+        email: parsed.email,
+        username: typeof parsed.username === 'string' && parsed.username.trim()
+          ? parsed.username.trim()
+          : deriveUsernameFromEmail(parsed.email),
+        loggedInAt: parsed.loggedInAt || null
+      };
+    } catch {
+      return null;
+    }
+  }
+
+  function saveSession(email) {
+    const normalizedEmail = String(email || '').trim().toLowerCase();
+    const record = {
+      email: normalizedEmail,
+      username: deriveUsernameFromEmail(normalizedEmail),
+      loggedInAt: new Date().toISOString()
+    };
+    session = record;
+    try {
+      localStorage.setItem(AUTH_STORAGE_KEY, JSON.stringify(record));
+    } catch {
+      // Ignore storage errors in restricted browsing modes
+    }
+    return record;
+  }
+
+  function clearSession() {
+    session = null;
+    try {
+      localStorage.removeItem(AUTH_STORAGE_KEY);
+    } catch {
+      // Ignore storage errors
+    }
+  }
+
+  function renderAuthControls() {
+    const isLoginPage = /(?:^|\/)login\.html$/i.test(window.location.pathname);
+
+    document.querySelectorAll('[data-auth-slot]').forEach((slot) => {
+      if (session) {
+        slot.innerHTML = `
+          <span class="nav-user-name" title="${escapeHtml(session.email)}">${escapeHtml(session.username)}</span>
+          <button type="button" class="nav-logout-btn" data-logout>Logout</button>
+        `;
+      } else {
+        const currentAttr = isLoginPage ? ' aria-current="page"' : '';
+        slot.innerHTML = `<a href="login.html" class="nav-login-btn"${currentAttr}>Login</a>`;
+      }
+    });
+
+    document.querySelectorAll('[data-mobile-auth-slot]').forEach((slot) => {
+      if (session) {
+        slot.innerHTML = `
+          <div class="mobile-auth-summary">
+            Signed in (Demo)
+            <strong>${escapeHtml(session.username)}</strong>
+          </div>
+          <button type="button" class="btn btn-secondary btn-full btn-sm" data-logout>Logout</button>
+        `;
+      } else {
+        const currentAttr = isLoginPage ? ' aria-current="page"' : '';
+        slot.innerHTML = `<a href="login.html" class="btn btn-secondary btn-full"${currentAttr}>Demo Login</a>`;
+      }
+    });
+
+    updateLoginPageState();
+  }
+
+  function updateLoginPageState() {
+    const activeBox = document.getElementById('login-active-session');
+    const form = document.getElementById('demo-login-form');
+    const successBox = document.getElementById('login-success-box');
+    if (!activeBox || !form) return;
+
+    // Leave success banner visible while redirect countdown is active
+    if (successBox && !successBox.hidden) return;
+
+    if (session) {
+      const userEl = document.getElementById('active-session-user');
+      const nameEl = document.getElementById('active-session-name');
+      const emailEl = document.getElementById('active-session-email');
+      if (userEl) userEl.textContent = session.username;
+      if (nameEl) nameEl.textContent = session.username;
+      if (emailEl) emailEl.textContent = session.email;
+      activeBox.hidden = false;
+      form.hidden = true;
+    } else {
+      activeBox.hidden = true;
+      form.hidden = false;
+    }
   }
 
   function loadCart() {
@@ -670,16 +790,21 @@
     }
 
     if (cartViewMode === 'checkout') {
+      if (!session) {
+        cartViewMode = 'cart';
+        renderCartDrawer();
+        return;
+      }
       titleEl.textContent = 'Demo Checkout';
       bodyEl.innerHTML = `
         <div class="demo-note">
-          <span><strong>Demonstration Order:</strong> Submitting this form simulates order placement locally. No real payment or delivery is created.</span>
+          <span><strong>Demonstration Order:</strong> Signed in as <strong>${escapeHtml(session.username)}</strong> (${escapeHtml(session.email)}). No real payment or delivery is created.</span>
         </div>
         <form id="demo-checkout-form" novalidate>
           <div style="display:grid;gap:1rem;">
             <div class="form-group">
               <label for="co-name">Full Name</label>
-              <input class="form-control" type="text" id="co-name" name="name" placeholder="Aarav Mehta" required />
+              <input class="form-control" type="text" id="co-name" name="name" value="${escapeHtml(session.username)}" placeholder="Aarav Mehta" required />
               <span class="field-error" id="co-name-err"></span>
             </div>
             <div class="form-group">
@@ -769,9 +894,18 @@
       <div class="summary-line"><span>Estimated GST (5%)</span><span class="tabular">${formatINR(gst)}</span></div>
       <div class="summary-total"><span>Total</span><span class="tabular">${formatINR(total)}</span></div>
       <div class="cart-footer-actions">
-        <button type="button" class="btn btn-primary btn-full" data-go-checkout>Proceed to Demo Checkout</button>
+        ${
+          session
+            ? `<button type="button" class="btn btn-primary btn-full" data-go-checkout>Proceed to Demo Checkout</button>`
+            : `<a href="login.html" class="btn btn-primary btn-full">Demo Login to Place Order</a>`
+        }
         <button type="button" class="btn btn-secondary btn-full btn-sm" data-clear-cart>Clear Bag</button>
       </div>
+      ${
+        session
+          ? ''
+          : `<p class="cart-login-gate">Please sign in with Demo Login before placing a food order.</p>`
+      }
     `;
   }
 
@@ -796,6 +930,12 @@
 
     form.addEventListener('submit', (e) => {
       e.preventDefault();
+      if (!session) {
+        cartViewMode = 'cart';
+        renderCartDrawer();
+        showToast('Please sign in with Demo Login before placing an order');
+        return;
+      }
       let valid = true;
 
       const name = form.name.value.trim();
@@ -1106,7 +1246,21 @@
         return;
       }
 
+      if (target.closest('[data-logout]')) {
+        clearSession();
+        cartViewMode = 'cart';
+        renderAuthControls();
+        renderCartDrawer();
+        showToast('Logged out of Demo Login');
+        return;
+      }
+
       if (target.closest('[data-go-checkout]')) {
+        if (!session) {
+          showToast('Please sign in with Demo Login to place a food order');
+          window.location.href = 'login.html';
+          return;
+        }
         cartViewMode = 'checkout';
         renderCartDrawer();
         return;
@@ -1202,6 +1356,69 @@
     });
   }
 
+  function initLoginForm() {
+    const form = document.getElementById('demo-login-form');
+    if (!form) return;
+
+    const passwordInput = document.getElementById('login-password');
+    const toggleBtn = document.getElementById('toggle-password-btn');
+    if (passwordInput && toggleBtn) {
+      toggleBtn.addEventListener('click', () => {
+        const isHidden = passwordInput.type === 'password';
+        passwordInput.type = isHidden ? 'text' : 'password';
+        toggleBtn.setAttribute('aria-pressed', String(isHidden));
+        toggleBtn.setAttribute('aria-label', isHidden ? 'Hide password' : 'Show password');
+        const textSpan = toggleBtn.querySelector('.password-toggle-text');
+        const eyeIcon = toggleBtn.querySelector('.icon-eye');
+        const eyeOffIcon = toggleBtn.querySelector('.icon-eye-off');
+        if (textSpan) textSpan.textContent = isHidden ? 'Hide' : 'Show';
+        if (eyeIcon) eyeIcon.hidden = isHidden;
+        if (eyeOffIcon) eyeOffIcon.hidden = !isHidden;
+      });
+    }
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const emailVal = form.elements.email.value.trim();
+      const passwordVal = form.elements.password.value;
+
+      setFieldError('login-email', 'login-email-err', '');
+      setFieldError('login-password', 'login-password-err', '');
+
+      let valid = true;
+      if (!isValidEmail(emailVal)) {
+        setFieldError('login-email', 'login-email-err', 'Please enter a valid email address.');
+        valid = false;
+      }
+      if (!passwordVal || passwordVal.trim().length === 0) {
+        setFieldError('login-password', 'login-password-err', 'Please enter any non-empty password.');
+        valid = false;
+      }
+
+      if (!valid) return;
+
+      const userSession = saveSession(emailVal);
+      // Clear password field immediately; password is never stored
+      form.elements.password.value = '';
+
+      const successBox = document.getElementById('login-success-box');
+      const successMsg = document.getElementById('login-success-message');
+      if (successMsg) {
+        successMsg.textContent = `Welcome, ${userSession.username}. Your demo login session is active.`;
+      }
+      form.hidden = true;
+      if (successBox) successBox.hidden = false;
+
+      renderAuthControls();
+      renderCartDrawer();
+      showToast('Login Successful');
+
+      setTimeout(() => {
+        window.location.href = 'index.html';
+      }, 1100);
+    });
+  }
+
   /* ------------------------------------------------------------------------
      Boot
      ------------------------------------------------------------------------ */
@@ -1209,9 +1426,11 @@
     ensureCartDrawer();
     initMobileNav();
     initGlobalEvents();
+    initLoginForm();
     initReservationForms();
     initContactForm();
     initFooterYear();
+    renderAuthControls();
     syncUI();
   });
 })();

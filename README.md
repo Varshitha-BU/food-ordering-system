@@ -10,6 +10,7 @@ A responsive, multi-page restaurant website crafted with **pure HTML, CSS, and v
 - **Interactive Food Menu (`menu.html`)** — 18 curated dishes priced in Indian Rupees (`₹`), category tabs (`Starters`, `Mains`, `Breads & Rice`, `Desserts & Drinks`), Vegetarian / Non-Vegetarian dietary filters with standard square-dot markers, live search, and instant Add to Cart controls.
 - **About Us (`about.html`)** — Kitchen philosophy, three core principles, 1998–2026 milestone timeline, and private dining room showcase.
 - **Contact & Reservations (`contact.html`)** — Indiranagar flagship details, hours, directions note, validated demo table reservation form, and validated demo inquiry form.
+- **Demo Login (`login.html`)** — Password-free simulated sign-in accepting any valid email and non-empty password, show/hide password toggle, username derived from email, `localStorage` session persistence (passwords are never stored), Logout button, and login requirement before placing a food order.
 - **Persistent Shopping Cart (`script.js`)** — Slide-over Order Bag persisted in `localStorage` across all pages with quantity steppers, item removal, subtotal, 5% GST estimate, grand total in `₹`, and a simulated checkout flow generating demo receipt IDs (`RF-DEMO-XXXX`).
 - **Accessible & Responsive Design (`style.css`)** — Mobile slide-out navigation drawer, keyboard Escape handling, visible focus rings, WCAG-conscious contrast, and `prefers-reduced-motion` support.
 
@@ -21,6 +22,7 @@ A responsive, multi-page restaurant website crafted with **pure HTML, CSS, and v
 ├── menu.html                   # Interactive menu & dietary filters
 ├── about.html                  # Story, philosophy & milestones
 ├── contact.html                # Contact details, inquiry & reservation forms
+├── login.html                  # Demo Login page (client-side only)
 ├── style.css                   # Black, gold & cream design system
 ├── script.js                   # Vanilla JS state, cart, filters & validation
 ├── Dockerfile                  # Production Nginx static container
